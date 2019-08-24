@@ -13,10 +13,14 @@ A partial list of current capabilities:
 * Constructive Solid Geometry operarations on meshes
 * Support for custom textures, primitives
 
-## Things to Know
+# Things to Know
 * XM is *big*.  As more textures are added, it will only get bigger.  Do not nest it.  If you are looking for a lightweight, minimal-dependency library, this isn't it.
 * XM is currently in early alpha. Expect significant bugs and breaking changes to be the norm for some time.
-* Code quality is variable.  Work on XM started in Minecraft 1.7.10 days, while I was still learning Java. Originally it was never meant to be offered as a library for other mods. It has been ported and refactored multiple times.  Constructive suggestions or even pull requests regarding specific functionality are welcome - stylistic complaints are likely to be ignored. 
+
+* Canvas renderer is recommended but not required.  Canvas will be necessary to support some advanced planned features and becomes especially important for scenes with large numbers of multi-textured blocks. (Indigo handles extra texture layers as translucent quads. This works but increases buffer sizes and draw counts and causes expensive translucency resorts whenever the player moves. Canvas renders a multi-textured quad as a single quad in one pass, handling all texture blending in the fragment shader.)
+
+* Code quality is variable.  Work on XM started in Minecraft 1.7.10 days, while I was still learning Java. 
+Originally it was never meant to be offered as a library for other mods. It has been ported and refactored multiple times. Many things are the way they are based on hard-won experience. Constructive suggestions or even pull requests regarding specific functionality are welcome - stylistic complaints are likely to be ignored. 
 
 # Getting started
 There is no external documentation (this wiki is a lie!) and the javadocs, when they exist at all, may be actively misleading due to the many changes this codebase has seen.
