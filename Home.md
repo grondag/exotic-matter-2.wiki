@@ -28,3 +28,34 @@ There is no external documentation (this wiki is a lie!) and the javadocs, when 
 Until those problems are corrected, the best way to learn the basics is by cloning or forking [Exotic-Blocks](https://github.com/grondag/exotic-blocks) and studying the examples in the `test` package.  Those classes contain the code I used to test currently-working features and the project itself demonstrated how to set up the dev environment.
 
 You can also leave questions (or look for answers) on [my discord](https://discord.gg/7NaqR2e)
+
+## Dev Environment Setup
+
+```gradle
+repositories {
+    // Grondag's crappy maven repo...
+    maven {
+        name = "grondag"
+        url = "https://grondag-repo.appspot.com"
+        credentials {
+            username "guest"
+            password ""
+	}
+    }
+}
+
+dependencies {
+    // other dependencies...
+
+    modImplementation ("grondag:exotic-matter:${project.exotic_matter_version}.+") {
+        exclude group :"net.fabricmc.fabric-api"
+        exclude group :"io.github.prospector.modmenu"
+    }
+
+    // recommended but not required
+    modRuntime ("grondag:canvas:${project.canvas_version}.+") {
+        exclude group :"net.fabricmc.fabric-api"
+        exclude group :"io.github.prospector.modmenu"
+    }
+}
+```
