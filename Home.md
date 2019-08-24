@@ -21,8 +21,6 @@ A partial list of current capabilities:
 # Getting started
 There is no external documentation (this wiki is a lie!) and the javadocs, when they exist at all, may be actively misleading due to the many changes this codebase has seen.
 
-Those problems will be corrected with time.  
-
-For now, the best way to learn the basics is by forking Exotic-Blocks and studying the examples in the `test` package.  Those classes contain the code I used to test currently-working features and the project itself demonstrated how to set up the dev environment.
+Until those problems are corrected, the best way to learn the basics is by forking Exotic-Blocks and studying the examples in the `test` package.  Those classes contain the code I used to test currently-working features and the project itself demonstrated how to set up the dev environment.
 
 You can also leave questions (or look for answers) on [my discord](https://discord.gg/7NaqR2e)
