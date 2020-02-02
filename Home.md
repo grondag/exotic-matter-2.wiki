@@ -25,7 +25,7 @@ Originally it was never meant to be offered as a library for other mods. It has 
 # Getting started
 There is no external documentation (this wiki is a lie!) and the javadocs, when they exist at all, may be actively misleading due to the many changes this codebase has seen.
 
-Until those problems are corrected, the best way to learn the basics is by cloning or forking [Exotic-Samples](https://github.com/grondag/exotic-samples) and studying the examples there.  Those classes contain the code I used to test currently-working features and the project itself demonstrated how to set up the dev environment.
+Until those problems are corrected, the best way to learn the basics is by cloning or forking [Exotic-Blocks](https://github.com/grondag/exotic-blocks) and studying the examples there.  Exotic Blocks is what I use to test currently-working features and the project itself demonstrated how to set up the dev environment.
 
 You can also leave questions (or look for answers) on [my discord](https://discord.gg/7NaqR2e)
 
@@ -47,15 +47,24 @@ repositories {
 dependencies {
     // other dependencies...
 
-    modImplementation ("grondag:exotic-matter:${project.exotic_matter_version}.+") {
+    modImplementation ("grondag:exotic-matter-${project.mc_tag}:${project.exotic_matter_version}.+") {
         exclude group :"net.fabricmc.fabric-api"
         exclude group :"io.github.prospector.modmenu"
     }
+}
+```
 
-    // recommended but not required
-    modRuntime ("grondag:canvas:${project.canvas_version}.+") {
-        exclude group :"net.fabricmc.fabric-api"
-        exclude group :"io.github.prospector.modmenu"
-    }
+XM is built for specific Minecraft versions, indicated by `mc_tag`. Minecraft 1.15.x has tag `mc115`.  You can hard-code this as `grondag:exotic-matter-mc115:${project.exotic_matter_version}.+` if you prefer. 
+
+For the latest XM version number, see the [gradle.properties file](https://github.com/grondag/exotic-matter-2/blob/master/gradle.properties).
+
+Lastly, be sure to point users of your mod to the [XM download on Curse](https://www.curseforge.com/minecraft/mc-mods/exotic-matter-library) and add XM to your `fabric.mod.json` file as a dependency, for example:
+
+```json
+"depends": {
+    "fabricloader": ">=0.7.1",
+    "minecraft": ">=1.15.2",
+    "fabric": "*",
+    "exotic-matter": "*"
 }
 ```
